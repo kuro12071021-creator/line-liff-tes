@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>マイコーナー - 學生學習空間</title>
-    <!-- 引入日系文青圓體 Zen Maru Gothic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +25,6 @@
             align-items: center;
             min-height: 100vh;
         }
-        /* 主卡片：柔和圓角與清爽陰影 */
         .container {
             width: 100%;
             max-width: 380px;
@@ -37,8 +35,6 @@
             margin: auto;
             position: relative;
         }
-
-        /* 標題帶點手繪裝飾 */
         h2 {
             color: #2b5c8f;
             margin-top: 0;
@@ -53,8 +49,6 @@
             margin-bottom: 15px;
             letter-spacing: 4px;
         }
-        
-        /* 歡迎狀態卡片：簡約手帳風 */
         .welcome-card {
             background: #f7faff;
             border-radius: 20px;
@@ -68,14 +62,11 @@
             margin: 0;
             font-weight: 700;
         }
-
-        /* 功能按鈕網格 */
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
         }
-        /* 按鈕：柔和無邊框、微立體感 */
         .menu-btn {
             background: #f8fbff;
             border: 2px solid #e2e8f0;
@@ -107,15 +98,11 @@
             font-size: 28px;
             margin-bottom: 8px;
         }
-        
-        /* Teams 按鈕特色藍色 */
         #btn-meet {
             background: #f0f7ff;
             border-color: #bfdbfe;
             color: #1e40af;
         }
-
-        /* 底部可愛柴犬裝飾區塊 */
         .footer-art {
             margin-top: 25px;
             opacity: 0.9;
@@ -124,8 +111,6 @@
             font-size: 24px;
             letter-spacing: 8px;
         }
-
-        /* 自訂美觀彈跳視窗 */
         #custom-modal {
             display: none;
             position: fixed;
@@ -194,23 +179,19 @@
         <h2>マイコーナー</h2>
         <div class="title-doodle">☁️ 🌟 🍀</div>
         
-        <!-- 歡迎狀態卡片 -->
         <div class="welcome-card">
             <p id="status">正在同步您的專屬資料...</p>
         </div>
 
-        <!-- 2大核心功能按鈕 -->
         <div class="menu-grid">
             <a href="#" id="btn-schedule" class="menu-btn" onclick="showSchedule(event)">
                 <span>📅</span>課程時間
             </a>
-            <!-- 固定的 Teams 上課連結 -->
             <a href="https://teams.live.com/l/invite/FEAQ495qcf0JrSf4g?v=g1" id="btn-meet" target="_blank" class="menu-btn">
                 <span>💻</span>Teams上課
             </a>
         </div>
 
-        <!-- 底部可愛柴犬裝飾區塊 -->
         <div class="footer-art">
             <div class="cute-shiba">
                 🐾 🐕 🐾
@@ -218,7 +199,6 @@
         </div>
     </div>
 
-    <!-- 自訂彈跳視窗 -->
     <div id="custom-modal">
         <div class="modal-content">
             <div class="modal-title">📅 本月上課時間</div>
@@ -244,8 +224,7 @@
                 const profile = await liff.getProfile();
                 const lineId = profile.userId;
 
-                // 每次都直接從 Google 雲端試算表即時抓取最新資料
-                const response = await fetch(`${SCRIPT_URL}?lineId=${lineId}&name=${encodeURIComponent(profile.displayName)}`);
+                const response = await fetch(`${SCRIPT_URL}?lineId=${lineId}&name=${encodeURIComponent(profile.displayName)}&t=${Date.now()}`);
                 const data = await response.json();
 
                 if (data.name) {
